@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sahil Shajahan — Interview Playbook · Ark Abroad</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#0e0a07;--surface:#161008;--surface-2:#1e1610;--surface-3:#261e16;
+    --border:#302010;--border-l:#402c18;
+    --terra:#d06848;--terra-dim:#784028;--terra-faint:#1e0e08;
+    --text:#f0e4d8;--text-muted:#988070;--text-dim:#504030;
+    --amber:#e0a030;--amber-faint:#181008;--amber-dim:#785010;
+    --teal:#28c8a0;--teal-faint:#081a14;--teal-dim:#0e6848;
+    --blue:#5898e0;--blue-faint:#08101a;--blue-dim:#203870;
+    --coral:#e85840;--coral-faint:#200808;--coral-dim:#782018;
+    --green:#50c870;--green-faint:#081408;--green-dim:#206028;
+  }
+  html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.65}
+  a{color:var(--terra);text-decoration:none}
+
+  /* LAYOUT */
+  .layout{display:flex;height:100vh;overflow:hidden}
+  .sidebar{width:220px;min-width:220px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;position:sticky;top:0;height:100vh}
+  .main{flex:1;overflow-y:auto;padding:32px 36px 64px}
+
+  /* SIDEBAR */
+  .sidebar-top{padding:20px 16px 12px}
+  .ark-logo{font-family:'DM Mono',monospace;font-size:10px;color:var(--terra);text-transform:uppercase;letter-spacing:.12em;display:flex;align-items:center;gap:6px;margin-bottom:16px}
+  .ark-logo::before{content:'';display:block;width:16px;height:1px;background:var(--terra)}
+  .sidebar-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--text);margin-bottom:2px}
+  .sidebar-role{font-family:'DM Mono',monospace;font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em}
+  .sidebar-divider{height:1px;background:var(--border);margin:14px 0}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:10px 16px;cursor:pointer;border-left:2px solid transparent;transition:all .15s;text-decoration:none}
+  .nav-item:hover{background:var(--surface-2);border-left-color:var(--terra-dim)}
+  .nav-item.active{background:var(--terra-faint);border-left-color:var(--terra)}
+  .nav-item.active .nav-num{color:var(--terra)}
+  .nav-item.active .nav-text{color:var(--text)}
+  .nav-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--text-dim);min-width:22px}
+  .nav-text{font-size:12px;color:var(--text-muted);font-weight:500}
+  .sidebar-footer{margin-top:auto;padding:14px 16px;border-top:1px solid var(--border)}
+  .sidebar-footer p{font-family:'DM Mono',monospace;font-size:9px;color:var(--text-dim);line-height:1.7;text-transform:uppercase;letter-spacing:.06em}
+
+  /* HEADER */
+  .header{margin-bottom:28px}
+  .ark-tag{font-family:'DM Mono',monospace;font-size:10px;color:var(--terra);text-transform:uppercase;letter-spacing:.12em;display:flex;align-items:center;gap:8px;margin-bottom:16px}
+  .ark-tag::before{content:'';display:block;width:24px;height:1px;background:var(--terra)}
+  .header h1{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--text);line-height:1.2;margin-bottom:6px}
+  .header-sub{font-size:14px;color:var(--text-muted);margin-bottom:14px}
+  .meta-pills{display:flex;flex-wrap:wrap;gap:6px}
+  .meta-pill{font-family:'DM Mono',monospace;font-size:10px;padding:4px 10px;border-radius:4px;text-transform:uppercase;letter-spacing:.07em}
+  .mp-terra{background:var(--terra-faint);color:var(--terra);border:1px solid var(--terra-dim)}
+  .mp-amber{background:var(--amber-faint);color:var(--amber);border:1px solid var(--amber-dim)}
+  .mp-neutral{background:var(--surface-2);color:var(--text-muted);border:1px solid var(--border)}
+  .mp-coral{background:var(--coral-faint);color:var(--coral);border:1px solid var(--coral-dim)}
+  .mp-teal{background:var(--teal-faint);color:var(--teal);border:1px solid var(--teal-dim)}
+  .mp-green{background:var(--green-faint);color:var(--green);border:1px solid var(--green-dim)}
+
+  /* PANELS */
+  .panel{display:none}
+  .panel.active{display:block}
+  .section-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--text);margin-bottom:6px}
+  .section-sub{font-size:13px;color:var(--text-muted);margin-bottom:24px;line-height:1.6}
+  .divider{height:1px;background:var(--border);margin:24px 0}
+
+  /* CARDS */
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:14px}
+  .card-label{font-family:'DM Mono',monospace;font-size:9px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px}
+  .card p{font-size:14px;color:var(--text-muted);line-height:1.65}
+  .card h4{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px}
+
+  /* BIZ GRID */
+  .biz-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+  .biz-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px}
+  .biz-card .card-label{margin-bottom:6px}
+  .biz-card p{font-size:13px;color:var(--text-muted);line-height:1.6}
+  .biz-card ul{list-style:none;padding:0}
+  .biz-card ul li{font-size:13px;color:var(--text-muted);padding:3px 0;display:flex;gap:7px;align-items:flex-start}
+  .biz-card ul li::before{content:'→';color:var(--terra);flex-shrink:0;margin-top:1px}
+
+  /* PITCH BLOCK */
+  .pitch-block{background:var(--surface-2);border:1px solid var(--border);border-left:3px solid var(--terra);border-radius:0 10px 10px 0;padding:20px 22px;margin-bottom:16px}
+  .pitch-label{font-family:'DM Mono',monospace;font-size:9px;color:var(--terra);text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px}
+  .pitch-block p{font-size:14px;color:var(--text);line-height:1.75;margin-bottom:10px}
+  .pitch-block p:last-child{margin-bottom:0}
+  .fill{background:var(--terra-faint);color:var(--terra);border:1px dashed var(--terra-dim);border-radius:3px;padding:0 5px;font-style:italic}
+
+  /* RULE ROW */
+  .rule-row{display:flex;flex-direction:column;gap:8px;margin-bottom:4px}
+  .rule-row .rule{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--text-muted);line-height:1.5}
+  .rule-row .rule::before{content:'→';color:var(--terra);flex-shrink:0;font-size:12px;margin-top:2px}
+
+  /* CHECKLIST */
+  .checklist{display:flex;flex-direction:column;gap:10px;margin-bottom:4px}
+  .checklist-item{display:flex;gap:12px;align-items:flex-start}
+  .check-box{width:16px;height:16px;border:1px solid var(--border-l);border-radius:3px;flex-shrink:0;margin-top:2px}
+  .checklist-item p{font-size:14px;color:var(--text-muted);line-height:1.55}
+  .checklist-item p strong{color:var(--text);font-weight:600}
+
+  /* Q&A */
+  .qa-list{display:flex;flex-direction:column;gap:0}
+  .qa-item{padding:20px 0;border-bottom:1px solid var(--border)}
+  .qa-item:last-child{border-bottom:none}
+  .q-label{font-family:'DM Mono',monospace;font-size:9px;color:var(--terra);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px}
+  .q-text{font-family:'Syne',sans-serif;font-size:15px;font-weight:600;color:var(--text);margin-bottom:12px}
+  .a-text{font-size:14px;color:var(--text-muted);line-height:1.75}
+  .a-text em{color:var(--text);font-style:normal;font-weight:500}
+
+  /* OBJECTION CARDS */
+  .objection-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:12px;overflow:hidden}
+  .obj-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;cursor:pointer;user-select:none}
+  .obj-header:hover{background:var(--surface-2)}
+  .obj-left{display:flex;align-items:center;gap:10px}
+  .obj-badge{font-family:'DM Mono',monospace;font-size:9px;padding:3px 8px;border-radius:3px;text-transform:uppercase;letter-spacing:.08em;flex-shrink:0}
+  .ob-coral{background:var(--coral-faint);color:var(--coral);border:1px solid var(--coral-dim)}
+  .ob-amber{background:var(--amber-faint);color:var(--amber);border:1px solid var(--amber-dim)}
+  .ob-blue{background:var(--blue-faint);color:var(--blue);border:1px solid var(--blue-dim)}
+  .ob-teal{background:var(--teal-faint);color:var(--teal);border:1px solid var(--teal-dim)}
+  .ob-green{background:var(--green-faint);color:var(--green);border:1px solid var(--green-dim)}
+  .ob-neutral{background:var(--surface-2);color:var(--text-muted);border:1px solid var(--border)}
+  .obj-q{font-size:13px;color:var(--text);font-weight:500}
+  .obj-arrow{font-size:12px;color:var(--text-dim);transition:transform .2s}
+  .obj-header.open .obj-arrow{transform:rotate(180deg)}
+  .obj-body{display:none;padding:0 18px 18px;border-top:1px solid var(--border)}
+  .obj-body.open{display:block}
+  .obj-answer{font-size:14px;color:var(--text-muted);line-height:1.75;padding-top:14px}
+  .obj-answer em{color:var(--text);font-style:normal;font-weight:500}
+  .tip{border-radius:6px;padding:12px 14px;margin-top:14px;font-size:13px;line-height:1.6}
+  .tip-terra{background:var(--terra-faint);border:1px solid var(--terra-dim);color:var(--terra)}
+  .tip-amber{background:var(--amber-faint);border:1px solid var(--amber-dim);color:var(--amber)}
+  .tip-coral{background:var(--coral-faint);border:1px solid var(--coral-dim);color:var(--coral)}
+  .tip-teal{background:var(--teal-faint);border:1px solid var(--teal-dim);color:var(--teal)}
+  .tip-blue{background:var(--blue-faint);border:1px solid var(--blue-dim);color:var(--blue)}
+  .tip-green{background:var(--green-faint);border:1px solid var(--green-dim);color:var(--green)}
+  .tip strong{font-weight:600}
+
+  /* ASK ITEMS */
+  .ask-list{display:flex;flex-direction:column;gap:14px;margin-bottom:20px}
+  .ask-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px}
+  .ask-num{font-family:'DM Mono',monospace;font-size:9px;color:var(--terra);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px}
+  .ask-q{font-size:14px;color:var(--text);font-weight:500;margin-bottom:8px;line-height:1.5}
+  .ask-why{font-size:13px;color:var(--text-muted);line-height:1.6}
+
+  /* NEVER LIST */
+  .never-list{display:flex;flex-direction:column;gap:8px}
+  .never-item{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--text-muted);line-height:1.55}
+  .never-x{color:var(--coral);font-weight:700;flex-shrink:0;margin-top:1px}
+
+  /* CLOSE BLOCK */
+  .close-block{background:var(--surface-2);border:1px solid var(--border);border-left:3px solid var(--terra);border-radius:0 10px 10px 0;padding:20px 22px;margin-bottom:16px}
+  .cb-label{font-family:'DM Mono',monospace;font-size:9px;color:var(--terra);text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px}
+  .cb-text{font-size:14px;color:var(--text);line-height:1.75;margin-bottom:10px}
+  .cb-text:last-of-type{margin-bottom:0}
+  .cb-tip{margin-top:14px;font-size:13px;color:var(--text-muted);line-height:1.6;padding-top:14px;border-top:1px solid var(--border)}
+
+  /* SECTION 05 PREP KIT */
+  .prep-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+
+  /* TAG PILLS */
+  .tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .tag{font-family:'DM Mono',monospace;font-size:10px;padding:4px 9px;border-radius:4px;background:var(--surface-2);color:var(--text-muted);border:1px solid var(--border)}
+
+  /* MOBILE NAV */
+  .mobile-nav{display:none;overflow-x:auto;background:var(--surface);border-bottom:1px solid var(--border);padding:0 12px;white-space:nowrap;-webkit-overflow-scrolling:touch}
+  .mobile-nav-item{display:inline-flex;align-items:center;gap:6px;padding:12px 10px;cursor:pointer;border-bottom:2px solid transparent;font-size:11px;color:var(--text-muted);font-weight:500}
+  .mobile-nav-item.active{color:var(--terra);border-bottom-color:var(--terra)}
+  .mobile-nav-item .nav-num{font-family:'DM Mono',monospace;font-size:10px}
+
+  @media(max-width:700px){
+    .layout{flex-direction:column;height:auto;overflow:visible}
+    .sidebar{display:none}
+    .mobile-nav{display:block}
+    .main{padding:20px 16px 48px;overflow:visible}
+    .biz-grid,.prep-grid{grid-template-columns:1fr}
+    .header h1{font-size:22px}
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-top">
+      <div class="ark-logo">Ark Abroad · Interview Playbook</div>
+      <div class="sidebar-name">Sahil Shajahan</div>
+      <div class="sidebar-role">Finance · Audit · Brisbane</div>
+      <div class="sidebar-divider"></div>
+      <a class="nav-item active" onclick="show('s01',this)">
+        <span class="nav-num">01</span><span class="nav-text">Know the Employer</span>
+      </a>
+      <a class="nav-item" onclick="show('s02',this)">
+        <span class="nav-num">02</span><span class="nav-text">The Pitch</span>
+      </a>
+      <a class="nav-item" onclick="show('s03',this)">
+        <span class="nav-num">03</span><span class="nav-text">Common Q&amp;A</span>
+      </a>
+      <a class="nav-item" onclick="show('s04',this)">
+        <span class="nav-num">04</span><span class="nav-text">Objection Killers</span>
+      </a>
+      <a class="nav-item" onclick="show('s05',this)">
+        <span class="nav-num">05</span><span class="nav-text">Preparation Kit</span>
+      </a>
+      <a class="nav-item" onclick="show('s06',this)">
+        <span class="nav-num">06</span><span class="nav-text">Ask These</span>
+      </a>
+      <a class="nav-item" onclick="show('s07',this)">
+        <span class="nav-num">07</span><span class="nav-text">Close Strong</span>
+      </a>
+    </div>
+    <div class="sidebar-footer">
+      <p>Ark Abroad<br>Career Readiness<br>Confidential — Sahil Shajahan</p>
+    </div>
+  </nav>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav">
+    <div class="mobile-nav-item active" onclick="show('s01',this)"><span class="nav-num">01</span> Know the Employer</div>
+    <div class="mobile-nav-item" onclick="show('s02',this)"><span class="nav-num">02</span> The Pitch</div>
+    <div class="mobile-nav-item" onclick="show('s03',this)"><span class="nav-num">03</span> Common Q&amp;A</div>
+    <div class="mobile-nav-item" onclick="show('s04',this)"><span class="nav-num">04</span> Objection Killers</div>
+    <div class="mobile-nav-item" onclick="show('s05',this)"><span class="nav-num">05</span> Prep Kit</div>
+    <div class="mobile-nav-item" onclick="show('s06',this)"><span class="nav-num">06</span> Ask These</div>
+    <div class="mobile-nav-item" onclick="show('s07',this)"><span class="nav-num">07</span> Close Strong</div>
+  </div>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="ark-tag">Ark Abroad · Interview Playbook</div>
+      <h1>Sahil Shajahan</h1>
+      <p class="header-sub">Graduate Finance Analyst · Audit Associate · Financial Analyst — Brisbane, QLD</p>
+      <div class="meta-pills">
+        <span class="meta-pill mp-terra">Finance · Audit · Transactional Finance</span>
+        <span class="meta-pill mp-amber">Brisbane, QLD</span>
+        <span class="meta-pill mp-neutral">Subclass 485 · Full Working Rights to Feb 2029</span>
+        <span class="meta-pill mp-coral">Read Section 04 First</span>
+      </div>
+    </div>
+
+    <!-- SECTION 01 -->
+    <div id="s01" class="panel active">
+      <div class="section-title">01 — Know Your Employer</div>
+      <p class="section-sub">This playbook is not built for a single company — it's built for your profile. Use this section as your employer research framework. Before every interview, work through each card below. You have 10–15 minutes of research to do for every application. Do it without fail.</p>
+
+      <div class="biz-grid">
+        <div class="biz-card">
+          <div class="card-label">What they do — find this on their website</div>
+          <ul>
+            <li>Read the "About" page and the "Services" or "Solutions" page end to end</li>
+            <li>Find one specific thing they do that you can reference in conversation — not just "accounting services" but a specific vertical, client type, or product</li>
+            <li>Note whether they serve SMEs, corporates, government, or a mix — this tells you the pace and complexity they expect</li>
+          </ul>
+        </div>
+        <div class="biz-card">
+          <div class="card-label">Track record &amp; recognition — search for this</div>
+          <ul>
+            <li>Search "[Company name] awards" or "[Company name] recognition Australia" — note any wins in the last 3 years</li>
+            <li>Check if they're in the AFR's top firms or similar lists for finance or accounting</li>
+            <li>Look for press releases about client wins, growth, or expansion — these are talking points</li>
+          </ul>
+        </div>
+        <div class="biz-card">
+          <div class="card-label">Growth signals — what's moving for them now</div>
+          <ul>
+            <li>Check their LinkedIn company page — recent posts signal where they're investing and what they care about</li>
+            <li>Look at how many roles they're advertising — expanding teams are better early-career environments</li>
+            <li>If it's a listed company, scan the investor relations page for a recent quarterly or half-year summary</li>
+          </ul>
+        </div>
+        <div class="biz-card">
+          <div class="card-label">Culture language — pull this from the JD itself</div>
+          <ul>
+            <li>Highlight every value word in the JD — "accuracy", "client-focused", "collaborative", "continuous improvement" — and use their exact words in your answers</li>
+            <li>Check their Glassdoor and LinkedIn reviews — what do employees say repeatedly? That's the real culture</li>
+            <li>Note whether the role says "fast-paced" or "high-volume" — that signals what they actually need from you day one</li>
+          </ul>
+        </div>
+        <div class="biz-card">
+          <div class="card-label">Team structure — what to look for</div>
+          <ul>
+            <li>Does the JD mention who you'll report to? Note the title — this tells you your day-to-day manager level</li>
+            <li>How big is the finance team? Small team means broader ownership; large team means deep specialisation</li>
+            <li>Check LinkedIn for current team members in that office — see who's been there longest, who just joined</li>
+          </ul>
+        </div>
+        <div class="biz-card">
+          <div class="card-label">What this specific role does</div>
+          <ul>
+            <li>Identify the 2–3 tasks mentioned most in the JD — those are the actual priorities, not the full list</li>
+            <li>Note any tools or software named — if you know them, prepare a story; if you don't, prepare a learning-curve answer</li>
+            <li>Find the "must-have" vs "nice-to-have" split in the requirements — your answers should always cover the must-haves first</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="card-label" style="margin-bottom:10px">Script — "What do you know about us?"</div>
+      <div class="pitch-block">
+        <div class="pitch-label">Pre-Written Response Template — Fill the Placeholders Before Every Interview</div>
+        <p>"I've done some research before coming in. <span class="fill">[Company name]</span> <span class="fill">[brief description of what they do — one sentence from their website, not the JD]</span>. I was particularly interested to read about <span class="fill">[one specific thing — an award, a client win, a recent expansion, a product line]</span> — that told me a lot about the direction the business is heading."</p>
+        <p>"What drew me to this specific role is that it maps directly to what I've been building across my finance career — <span class="fill">[name one or two things from your background that match the JD]</span>. I'm at a point where I want to take that experience into a team that values <span class="fill">[pull a value word directly from the JD]</span>, and from everything I've seen, that describes <span class="fill">[Company name]</span> well."</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="card-label" style="margin-bottom:10px">Language to mirror — finance interviews broadly</div>
+      <div class="rule-row">
+        <div class="rule"><strong>Accuracy and rigour</strong> — say "I double-check against source data before anything goes out" not "I'm careful with numbers"</div>
+        <div class="rule"><strong>Compliance awareness</strong> — say "I flag discrepancies immediately and escalate before they become issues" not "I follow the rules"</div>
+        <div class="rule"><strong>Stakeholder communication</strong> — say "I translate the numbers into what they mean for the decision-maker" not "I'm a good communicator"</div>
+        <div class="rule"><strong>Continuous improvement</strong> — say "I look for the inefficiency in the process, not just the error in the output" not "I work hard"</div>
+      </div>
+    </div>
+
+    <!-- SECTION 02 -->
+    <div id="s02" class="panel">
+      <div class="section-title">02 — The Pitch</div>
+      <p class="section-sub">Your 60-second "tell me about yourself" answer. Every word is drawn from your actual background. Practise this until it feels like a conversation, not a recitation. The last line changes for every company — fill it in before you walk in.</p>
+
+      <div class="pitch-block">
+        <div class="pitch-label">Your 60-Second Pitch — Practise Out Loud, Not On Paper</div>
+        <p>"I'm a finance graduate from the University of Queensland — Master of Commerce in Applied Finance and Information Systems, completed in 2025. I have experience across three different finance contexts: transactional finance operations, venture capital due diligence, and external audit at Grant Thornton."</p>
+        <p>"In my most recent finance role at Equibility in Saudi Arabia, I ran daily bank reconciliations and accounts payable processing, maintained an AR aging tracker, and prepared budget vs. actual variance analysis for management reporting. It was a transactional operations environment — high volume, accuracy-critical, and I was largely self-directed."</p>
+        <p>"Before that I spent six months at Grant Thornton supporting eight US client audit engagements — substantive testing, work paper reconciliations, SOC reports, and financial statement tie-outs. That gave me rigour around compliance and the habit of treating every output as if it will be reviewed by the hardest possible reviewer. And my stint at Inflection Point Ventures, a venture capital firm in Bangalore, gave me exposure to financial modelling and due diligence — I was analysing unit economics and cash burn across early-stage startups and contributing to funding decisions."</p>
+        <p>"I'm on a Subclass 485 Graduate Visa with full working rights until February 2029 — no restrictions — and I'm based in Brisbane, available immediately. I'm targeting graduate finance analyst and financial analyst roles, and <span class="fill">[Company name]</span> specifically caught my attention because <span class="fill">[one genuine, specific reason — reference something from the JD or your research]</span>."</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="card-label" style="margin-bottom:12px">Before you walk in — 5 things to do</div>
+      <div class="checklist">
+        <div class="checklist-item">
+          <div class="check-box"></div>
+          <p><strong>Fill in the last line of the pitch.</strong> Write out the specific reason you want this role at this company — one sentence, specific to their JD. The generic version ("I'm passionate about finance") will cost you the job.</p>
+        </div>
+        <div class="checklist-item">
+          <div class="check-box"></div>
+          <p><strong>Re-read your resume the morning of the interview.</strong> You need to be able to speak to every line — especially the Grant Thornton and Equibility bullet points. Interviewers will probe these. Your answers in Section 03 are your reference for those stories.</p>
+        </div>
+        <div class="checklist-item">
+          <div class="check-box"></div>
+          <p><strong>Prepare your Excel answer.</strong> Almost every finance role will probe your Excel level. Your safe claim is: pivot tables, VLOOKUP/XLOOKUP, scenario analysis, and financial model builds. Practise explaining the Inflection Point Ventures model you built — that's your strongest Excel story.</p>
+        </div>
+        <div class="checklist-item">
+          <div class="check-box"></div>
+          <p><strong>Prepare your visa one-liner.</strong> "Subclass 485 Graduate Visa, full working rights, valid until February 2029." Say this with no hesitation. See Section 04 for the full objection answer if they push further.</p>
+        </div>
+        <div class="checklist-item">
+          <div class="check-box"></div>
+          <p><strong>Write down two things you want to ask them.</strong> See Section 06. Go in with at least two genuine questions — it signals you've done your research and you're serious about the role, not just the job.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 03 -->
+    <div id="s03" class="panel">
+      <div class="section-title">03 — Common Q&amp;A</div>
+      <p class="section-sub">The seven most likely interview questions for finance analyst and audit associate roles. Every answer is written in your voice, using your actual experience. Don't memorise these word-for-word — know the structure of each answer and the specific story you're drawing from.</p>
+
+      <div class="qa-list">
+
+        <div class="qa-item">
+          <div class="q-label">Question 01</div>
+          <div class="q-text">Tell me about yourself.</div>
+          <div class="a-text">→ Deliver your pitch from Section 02. Do not freestyle this. The pitch is calibrated and complete — every sentence earns its place. If they've already read your resume and want a shorter version, lead with the UQ degree, name your three finance contexts in one sentence, and land on the specific reason you want this role. Two minutes maximum.</div>
+        </div>
+
+        <div class="qa-item">
+          <div class="q-label">Question 02</div>
+          <div class="q-text">Walk me through your process for a bank reconciliation or a month-end close task.</div>
+          <div class="a-text">"At Equibility, bank reconciliations were a daily responsibility — I did them first thing each morning before anything else moved. I'd pull the bank statement and the GL side by side in Excel, and work through them item by item. <em>I separated timing differences from genuine discrepancies immediately</em> — a payment in transit is not an error, but an unrecorded transaction is. I'd GL-code each transaction, check for duplicates or miscodes, and prepare a short variance note for my manager before submitting. The rule I followed was simple: if I can't explain every line, I don't close it. That discipline came from Grant Thornton, where an unexplained number in a work paper wasn't a minor issue — it was a compliance risk."</div>
+        </div>
+
+        <div class="qa-item">
+          <div class="q-label">Question 03</div>
+          <div class="q-text">How do you approach accuracy and compliance in your financial work?</div>
+          <div class="a-text">"Accuracy is a habit, not a mindset. At Grant Thornton I supported eight US client audit engagements and there was a very clear standard: the work paper either reconciles or it doesn't. <em>There's no "close enough" in audit</em>. I built a personal pre-submission checklist from that experience: source matched, totals confirmed, formulas checked, formatting consistent, then read it as if I'm the reviewer. That routine has followed me into every finance role since. At Equibility, I also made a point of flagging anything unusual to my manager the same day rather than holding it until month-end. Small discrepancies get smaller when they're caught early."</div>
+        </div>
+
+        <div class="qa-item">
+          <div class="q-label">Question 04</div>
+          <div class="q-text">Tell me about your most complex or challenging finance project.</div>
+          <div class="a-text">"The most analytically demanding work I've done was at Inflection Point Ventures. I was conducting financial due diligence on three early-stage startups simultaneously — each with different revenue models, different burn rates, and very limited historical financial data. The challenge was that the startups wanted to present an optimistic picture, so I had to <em>triangulate their assumptions against market benchmarks, comparable businesses, and direct founder conversations</em>. I built financial models for each one — unit economics, revenue projections, cash runway analysis — and presented findings to the investment team. Those engagements contributed to over INR 5 Crore in funding facilitated. The lesson that stuck was: when the data is thin, stress-test the assumptions harder, not softer."</div>
+        </div>
+
+        <div class="qa-item">
+          <div class="q-label">Question 05</div>
+          <div class="q-text">How do you check the quality and accuracy of your own work before it goes out?</div>
+          <div class="a-text">"I use a layered review approach. First pass: I check every number against the source — if I built a model, I trace at least three key inputs back to the raw data before I move on. Second pass: I check all formulas and cell references for errors — a single broken link in an Excel model can cascade incorrectly and look fine on the surface. Third pass: I read the output as if I'm the person receiving it. Does the story the numbers tell match what I'd expect? Is there anything that would make a reviewer pause? <em>I prepare everything as if the hardest reviewer in the room is going to look at it first</em> — that's a habit I picked up at Grant Thornton and I've kept it in every context since."</div>
+        </div>
+
+        <div class="qa-item">
+          <div class="q-label">Question 06</div>
+          <div class="q-text">How do you work with non-finance teams or people who aren't finance specialists?</div>
+          <div class="a-text">"The way I've learned to approach it is to lead with the 'so what' and follow with the numbers, not the other way around. At Equibility I worked with operations and procurement teams who needed to understand cash flow timing and payment schedules — they didn't need the journal entries, they needed to know what was happening to their budget this month and what was coming next month. At Inflection Point Ventures I was working directly with founders, many of whom had strong product instincts but limited financial fluency. <em>I learned to translate unit economics into plain-language runway conversations</em> — if the model says you have 8 months of cash at current burn, the conversation is about what changes in months 6 and 7. I also ran a lot of weekly catch-up sessions with my managers in each role — that habit of proactive, structured communication has stayed with me."</div>
+        </div>
+
+        <div class="qa-item">
+          <div class="q-label">Question 07</div>
+          <div class="q-text">How do you manage multiple concurrent priorities or competing deadlines?</div>
+          <div class="a-text">"I work from a weekly priority list that I update every Monday — what's due, what's in-progress, what's blocked, and what's at risk. At Grant Thornton with eight engagements running concurrently, the only way to stay across everything was disciplined task batching: I'd complete all the substantive testing for the cash cycle across all clients before moving to the investments cycle — context switching between engagements mid-task was expensive. I also had a firm rule about flagging early: <em>I'd rather raise a deadline risk on Tuesday than apologise on Friday</em>. In my experience, the thing that most damages credibility in a finance team isn't missing a deadline — it's missing a deadline without warning. At Swarovski I managed similar multi-priority workloads in a target environment, and consistently hit 100% or above across multiple months."</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SECTION 04 -->
+    <div id="s04" class="panel">
+      <div class="section-title">04 — Objection Killers</div>
+      <p class="section-sub">The five hardest questions you will face. These are the real concerns in the interviewer's head, written as they would actually say them. Click to expand each one. Read Section 04 before every interview — even if you've read it before.</p>
+
+      <!-- Objection 1 -->
+      <div class="objection-card">
+        <div class="obj-header" onclick="toggleObj(this)">
+          <div class="obj-left">
+            <span class="obj-badge ob-coral">Most Critical</span>
+            <span class="obj-q">"Your visa is temporary — are you going to be around long term? We don't want to train someone who leaves in a year."</span>
+          </div>
+          <span class="obj-arrow">▾</span>
+        </div>
+        <div class="obj-body">
+          <div class="obj-answer">"My Subclass 485 Graduate Visa gives me <em>full working rights until February 2029</em> — that's almost three years from now. And to be clear: I didn't come to Australia short-term. I came here for my postgraduate degree at UQ, I built my network here, I'm based in Brisbane, and this is where I'm building my career. I'm also actively exploring permanent residency pathways. The 485 exists specifically because the Australian government recognises that international graduates who've studied here are exactly the kind of people the local workforce needs — it's a validation of my qualifications and my right to be here. I'd encourage you to see it the same way: three years of contribution from someone who already knows the UQ curriculum, the Australian academic standards, and the local market."
+          <div class="tip tip-coral"><strong>Tip:</strong> Say this with no hesitation. The moment you pause or hedge on the visa question, the concern doubles. Practise the opening line — "My Subclass 485 gives me full working rights until February 2029" — until it comes out flat and confident before you've finished thinking about it.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Objection 2 -->
+      <div class="objection-card">
+        <div class="obj-header" onclick="toggleObj(this)">
+          <div class="obj-left">
+            <span class="obj-badge ob-amber">Experience Gap</span>
+            <span class="obj-q">"Your last finance role was in 2023. It's now 2026 — that's a significant gap. What have you actually been doing in finance since then?"</span>
+          </div>
+          <span class="obj-arrow">▾</span>
+        </div>
+        <div class="obj-body">
+          <div class="obj-answer">"The gap on the resume is real, and I want to address it directly. From mid-2023 to mid-2025, I was completing my Master of Commerce in Applied Finance and Information Systems full-time at UQ. That wasn't a break from finance — it was two years of applied finance study every day: financial analysis, modelling, information systems, and a research curriculum built around the Australian and international markets. During that time I was also President of my program's Student Committee for two consecutive semesters — coordinating 12+ events and managing a team — and I was a finalist in the Digital Transformation Hackathon. Since graduating in 2025, I've been working at Swarovski to support myself financially while I focus on transitioning into finance full-time. <em>The finance skills I built at Grant Thornton and Equibility don't expire.</em> What I've been adding to them is the academic framework, the local market knowledge, and the professional maturity that comes from completing a postgraduate degree. I'm ready now."
+          <div class="tip tip-amber"><strong>Tip:</strong> Don't be defensive. The gap is real and they're right to ask. Name it, explain it, and move on. Trying to minimise or redirect makes it worse.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Objection 3 -->
+      <div class="objection-card">
+        <div class="obj-header" onclick="toggleObj(this)">
+          <div class="obj-left">
+            <span class="obj-badge ob-teal">Context</span>
+            <span class="obj-q">"All your finance experience is from India and Saudi Arabia. How does that translate to an Australian finance environment?"</span>
+          </div>
+          <span class="obj-arrow">▾</span>
+        </div>
+        <div class="obj-body">
+          <div class="obj-answer">"The technical frameworks are largely consistent. Bank reconciliations, AP processing, GL coding, GAAP-compliant audit work — these are internationally standardised disciplines, not local practices. Grant Thornton where I interned is the same firm operating here in Australia under the same global methodology and standards. The specific software environments differ, and I've been factoring that into my expectations — I'd expect to spend time in the first few weeks getting up to speed with your specific systems. What I've been deliberately building since arriving in Brisbane is local context: two years of UQ postgraduate finance study covering the Australian regulatory environment, my FPWM certification completed in 2024, and practical exposure to how finance teams operate locally through coursework, networks, and internship experience. <em>I won't claim I have years of Australian experience — I don't. But the technical foundation is strong, and the local knowledge is being built actively.</em>"
+          </div>
+        </div>
+      </div>
+
+      <!-- Objection 4 -->
+      <div class="objection-card">
+        <div class="obj-header" onclick="toggleObj(this)">
+          <div class="obj-left">
+            <span class="obj-badge ob-blue">Skill Gap</span>
+            <span class="obj-q">"You're currently working in retail. How do we know you can step back into a finance role and perform from day one?"</span>
+          </div>
+          <span class="obj-arrow">▾</span>
+        </div>
+        <div class="obj-body">
+          <div class="obj-answer">"Swarovski was a deliberate decision to support myself financially while I completed my degree and made the transition into finance full-time — it was never a career direction. The finance skills I built at Grant Thornton, Equibility, and Inflection Point Ventures haven't sat idle. I completed my FPWM certification in February 2024 — mid-degree — and continued working with Excel, financial modelling concepts, and analytical frameworks through my UQ coursework throughout. I'm also being realistic about the transition: <em>I'm not expecting to arrive on day one and perform at the level of someone who's been in Australian finance for three years.</em> I'm expecting to spend the first few weeks getting oriented to your systems, your reporting cycles, and your team's ways of working — and I'd prioritise that over anything else. That's exactly why I'm targeting graduate and entry-level analyst roles, not senior positions. The foundation is there. I need the environment to apply it in."
+          <div class="tip tip-blue"><strong>Tip:</strong> Don't apologise for being in retail. Explain the logic clearly and pivot to the skills that survived the gap — certifications, coursework, self-directed practice. Confidence here matters more than the answer itself.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Objection 5 -->
+      <div class="objection-card">
+        <div class="obj-header" onclick="toggleObj(this)">
+          <div class="obj-left">
+            <span class="obj-badge ob-neutral">Salary</span>
+            <span class="obj-q">"What salary are you looking for?"</span>
+          </div>
+          <span class="obj-arrow">▾</span>
+        </div>
+        <div class="obj-body">
+          <div class="obj-answer">"For a graduate finance analyst or financial analyst role in Brisbane, I've done my research and I'm targeting somewhere in the AUD 65,000 to 80,000 range depending on the scope and structure of the role. I want to be upfront that the role itself and the growth pathway matter more to me right now than hitting the top of that range — I'm at a point in my career where the right team and the right learning environment are the primary drivers. If you have a standard band for this role, I'm happy to work within it. I'm not here to negotiate hard on salary at the expense of finding the right fit."
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SECTION 05 -->
+    <div id="s05" class="panel">
+      <div class="section-title">05 — Preparation Kit</div>
+      <p class="section-sub">Finance and audit roles reward candidates who bring evidence. Your profile includes real analytical work, audit exposure, and a VC modelling project. Here's what to bring, what to prepare, and how to present it.</p>
+
+      <div class="card">
+        <div class="card-label">What to include — 6 things to prepare</div>
+        <div class="checklist" style="margin-top:10px">
+          <div class="checklist-item">
+            <div class="check-box"></div>
+            <p><strong>A sample Excel model or financial analysis output.</strong> The Inflection Point Ventures work is your strongest asset here — a financial model, a unit economics breakdown, or a cash burn analysis. Even a reconstructed version built from memory is worth having. If you can't share the original, rebuild the structure and bring it as an example of your approach.</p>
+          </div>
+          <div class="checklist-item">
+            <div class="check-box"></div>
+            <p><strong>A one-page summary of a budget vs. actual variance analysis.</strong> You did this at Equibility. Even a sanitised, fictional version that demonstrates the structure — actuals column, budget column, variance, explanation — shows the work without the confidentiality risk.</p>
+          </div>
+          <div class="checklist-item">
+            <div class="check-box"></div>
+            <p><strong>Your FPWM certificate from CFI (Feb 2024).</strong> Bring a printed or PDF copy. For graduate roles, certifications complement your degree and signal self-directed development. It also directly counters the "finance gap" concern.</p>
+          </div>
+          <div class="checklist-item">
+            <div class="check-box"></div>
+            <p><strong>Your CFA Investment Foundations credential.</strong> Completed during your Bachelor of Commerce in 2022 — worth listing alongside the FPWM. Both demonstrate that your finance knowledge extends beyond what was required in the classroom.</p>
+          </div>
+          <div class="checklist-item">
+            <div class="check-box"></div>
+            <p><strong>A brief case study summary of your Grant Thornton engagement work.</strong> You can't share client files, but you can summarise the type of work: industry type, type of testing, what you reviewed, and what you found. A one-paragraph written summary is enough — it shows you can communicate audit work clearly.</p>
+          </div>
+          <div class="checklist-item">
+            <div class="check-box"></div>
+            <p><strong>Two professional references — confirmed and briefed.</strong> At least one from a finance or audit context, even if the roles are several years ago. Brief your references before the interview: tell them the company, the role, and the two or three strengths you'd like them to highlight. Don't leave this to chance.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Format and what to bring — 3 items</div>
+        <div class="checklist" style="margin-top:10px">
+          <div class="checklist-item">
+            <div class="check-box"></div>
+            <p><strong>Bring a printed copy of your Ark Abroad resume.</strong> Two copies minimum — one for you to reference, one in case a second interviewer joins unexpectedly. Use the ATS-formatted version from your resume file. Do not bring a version with a photo or unusual formatting.</p>
+          </div>
+          <div class="checklist-item">
+            <div class="check-box"></div>
+            <p><strong>Keep your Excel and financial samples in a clean PDF format.</strong> Never bring raw Excel files to a first interview — the risk of formula errors or formatting issues is too high. Export to PDF and review before you go in. If they want to see the working model, you can offer to send it after.</p>
+          </div>
+          <div class="checklist-item">
+            <div class="check-box"></div>
+            <p><strong>Have your UQ transcript ready to send — not necessarily to present.</strong> Some finance and audit firms ask for academic transcripts during the process. Have an official or certified copy saved as a PDF on your phone and email — you want to be able to send it within the hour if asked.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip tip-terra">
+        <strong>Why this matters for your application specifically:</strong> Your profile sits at an interesting intersection — Grant Thornton audit rigour, VC analytical work, and transactional finance operations. Most graduate applicants have one of these. You have all three. The preparation kit is how you make that concrete for an interviewer who's otherwise just reading bullet points on a resume. The difference between "I did due diligence at a VC firm" and handing someone a structured financial model — even a reconstructed one — is significant. Use it.
+      </div>
+    </div>
+
+    <!-- SECTION 06 -->
+    <div id="s06" class="panel">
+      <div class="section-title">06 — Ask These</div>
+      <p class="section-sub">Five strong questions to ask at the end of the interview. Pick two or three that fit the conversation — not all five. Read the rationale for each so you understand why asking it sends the right signal.</p>
+
+      <div class="ask-list">
+        <div class="ask-item">
+          <div class="ask-num">Question 01</div>
+          <div class="ask-q">"What does the reporting cycle look like in this role — is there a primary deliverable or reporting rhythm that anchors the month?"</div>
+          <div class="ask-why">This signals that you understand finance roles are structured around cycles, not just task lists. It also gives you practical information about what the first 30–60 days actually look like. It tells the interviewer you've done more than read the JD — you've thought about the rhythm of the work.</div>
+        </div>
+        <div class="ask-item">
+          <div class="ask-num">Question 02</div>
+          <div class="ask-q">"How does the finance team interact with other departments — is the relationship mostly request-based, or is finance proactively involved in business decisions?"</div>
+          <div class="ask-why">This tells you whether the team operates as a back-office function or a business partner — which has a massive impact on how interesting and developmental the role actually is. It also signals that you think about finance beyond the numbers, which is a differentiator at the graduate level.</div>
+        </div>
+        <div class="ask-item">
+          <div class="ask-num">Question 03</div>
+          <div class="ask-q">"What are the tools and systems this role operates in day-to-day — and is there anything you'd want a new person to get up to speed on quickly in the first few weeks?"</div>
+          <div class="ask-why">This is both practical and strategically smart. It shows you're already thinking about onboarding, not just hiring. It also gives you a chance to proactively address any software gap by following up with: "That's helpful — I've used [X] and I'm comfortable picking up [Y]."</div>
+        </div>
+        <div class="ask-item">
+          <div class="ask-num">Question 04</div>
+          <div class="ask-q">"What's the profile of the person who has done best in this kind of role at your firm — what's the quality that separates the strong performers from the average ones?"</div>
+          <div class="ask-why">This is a high-signal question. Most interviewers haven't been asked this — and the answer tells you exactly what to emphasise in your closing statements and follow-up note. It also demonstrates that you're thinking about long-term performance, not just getting the offer.</div>
+        </div>
+        <div class="ask-item">
+          <div class="ask-num">Question 05</div>
+          <div class="ask-q">"What would success look like in this role at the six-month mark — and what would tell you the hire was the right decision?"</div>
+          <div class="ask-why">Always end on this one. It reframes the conversation from evaluation to partnership — you're asking them to articulate what a great outcome looks like, which signals confidence and long-term thinking. Their answer also gives you the exact criteria to reference in your follow-up note or second-round conversation.</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="card-label" style="margin-bottom:10px">Never ask these</div>
+      <div class="never-list">
+        <div class="never-item"><span class="never-x">✕</span> <span>Don't ask what the company does. If you don't know by interview day, you've already lost points you can't recover.</span></div>
+        <div class="never-item"><span class="never-x">✕</span> <span>Don't ask about remote work or flexibility in the first interview unless the JD specifically mentions it — it signals you're already thinking about being somewhere other than the office before you've been hired.</span></div>
+        <div class="never-item"><span class="never-x">✕</span> <span>Don't ask nothing. Saying "No, I think you've covered everything" reads as low engagement. It's one of the things interviewers remember after you leave.</span></div>
+        <div class="never-item"><span class="never-x">✕</span> <span>Don't ask about salary, leave entitlements, or benefits in the first interview — it pulls the conversation away from your suitability and toward negotiation before they've decided they want you.</span></div>
+      </div>
+    </div>
+
+    <!-- SECTION 07 -->
+    <div id="s07" class="panel">
+      <div class="section-title">07 — Close Strong</div>
+      <p class="section-sub">How you leave the room matters as much as how you entered it. This section scripts your closing statement and tells you exactly what to do in the 24 hours after.</p>
+
+      <div class="close-block">
+        <div class="cb-label">Closing Script — Deliver This Before You Leave the Room</div>
+        <p class="cb-text">"Before we wrap up, I want to say directly: I'm genuinely interested in this role. <span class="fill">[Reference one specific thing that came up in the interview — a challenge they mentioned, a project they described, a value they emphasised]</span> — that's exactly the kind of work I want to be part of."</p>
+        <p class="cb-text">"I came here with a clear picture of what <span class="fill">[Company name]</span> is building and why this role sits at the centre of it. The combination of <span class="fill">[something specific from the JD or your research]</span> and the team structure you've described is exactly the environment I'm looking to grow in."</p>
+        <p class="cb-text">"I know my most recent finance experience isn't local, and I know I'm on a graduate visa — I want to name both of those rather than leave them hanging. What I also know is that the analytical work, the audit rigour, and the financial modelling exposure in my background are real and they're directly applicable to what this role needs. I'm not asking you to take a risk. I'm asking for the opportunity to show you what that background looks like in your environment. What do the next steps look like from your side?"</p>
+        <div class="cb-tip">End on the question. Don't fill the silence after it. Let them answer.</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="card-label" style="margin-bottom:12px">After the interview — same day</div>
+      <div class="checklist">
+        <div class="checklist-item">
+          <div class="check-box"></div>
+          <p><strong>Send a follow-up note within 4 hours.</strong> One paragraph. Reference the specific thing from the interview that you named in your closing statement — this shows you were genuinely listening, not performing. Keep it under 100 words. No attachments unless they asked for something.</p>
+        </div>
+        <div class="checklist-item">
+          <div class="check-box"></div>
+          <p><strong>Write down everything you were asked — immediately.</strong> While it's fresh. Every question they asked, every topic that came up, any hesitation you noticed. If there's a second round, this is your preparation document. Don't rely on memory 48 hours later.</p>
+        </div>
+        <div class="checklist-item">
+          <div class="check-box"></div>
+          <p><strong>Identify the one objection that came up and prepare a sharper answer.</strong> Every interview surfaces something. Note it, revisit the relevant section of this playbook, and tighten the answer for the next time. The second interview gets a better version of you.</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="close-block">
+        <div class="cb-label">A Note for Sahil — Read This Before You Walk In</div>
+        <p class="cb-text">You said your interview confidence is a 2 out of 10. That's honest, and I respect it — but here's what's also true: you have three distinct finance contexts on your resume that most graduate applicants don't have one of. You ran substantive testing at Grant Thornton across eight US client engagements. You built financial models and supported investment decisions at a venture capital firm. You managed daily bank reconciliations and management reporting at Equibility. Those are real things that real finance professionals do.</p>
+        <p class="cb-text">The confidence gap isn't a skills gap — it's a packaging gap. You don't feel like you have good answers because you haven't been practising the structure. This playbook gives you the structure. The stories are yours. The numbers are yours. The experience is yours. What you need to practise is how you enter the answer, how you move through it, and how you land it. Do that — out loud, timed, recorded if you can — and the confidence will follow the competence.</p>
+        <p class="cb-text">You're not walking in underprepared. You're walking in with a UQ Master of Commerce, a Grant Thornton stint, a VC modelling background, and full working rights until 2029. That's a stronger profile than you're giving yourself credit for. Own it.</p>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  function show(id, el) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.nav-item, .mobile-nav-item').forEach(n => n.classList.remove('active'));
+    if (el) el.classList.add('active');
+  }
+  function toggleObj(header) {
+    const body = header.nextElementSibling;
+    const isOpen = body.classList.contains('open');
+    document.querySelectorAll('.obj-body').forEach(b => b.classList.remove('open'));
+    document.querySelectorAll('.obj-header').forEach(h => h.classList.remove('open'));
+    if (!isOpen) {
+      body.classList.add('open');
+      header.classList.add('open');
+    }
+  }
+</script>
+</body>
+</html>
